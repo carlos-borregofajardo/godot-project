@@ -1,7 +1,7 @@
 extends Node
 
 var score = 0
-@onready var LabelContador: Label = $"../UI/CanvasLayer/LabelContador"
+@onready var LabelContador: Label = $"../CanvasLayer/UI/ContainerDatos/LabelContador"
 
 func add_point():
 	score += 1
