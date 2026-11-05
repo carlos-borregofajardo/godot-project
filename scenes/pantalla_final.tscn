@@ -362,78 +362,112 @@ position = Vector2(424, 560)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=397836680]
 script = ExtResource("2_fs0pn")
 
-[node name="LabelResultado" type="Label" parent="CanvasLayer" unique_id=1566995023]
-offset_left = 104.0
-offset_top = 120.0
-offset_right = 328.0
-offset_bottom = 165.0
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=184518049]
+layout_mode = 3
+anchor_right = 1.014
+anchor_bottom = 1.0370001
+offset_right = -1128.128
+offset_bottom = -631.976
+
+[node name="VBoxContainerMonedas" type="VBoxContainer" parent="CanvasLayer/UI" unique_id=2031367851]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.335
+anchor_top = -0.4
+anchor_right = 29.2
+anchor_bottom = 16.800001
+offset_left = 138.6
+offset_top = 384.0
+offset_right = -789.4
+offset_bottom = -264.00006
+grow_horizontal = 0
+alignment = 1
+
+[node name="LabelMonedas" type="Label" parent="CanvasLayer/UI/VBoxContainerMonedas" unique_id=269859397]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_342is")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="LabelMejorMonedas" type="Label" parent="CanvasLayer/UI/VBoxContainerMonedas" unique_id=485388207]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_342is")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="VBoxContainerTiempo" type="VBoxContainer" parent="CanvasLayer/UI" unique_id=64893074]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.4
+anchor_top = -0.4
+anchor_right = 29.2
+anchor_bottom = 16.800001
+offset_left = 736.0
+offset_top = 384.0
+offset_right = -192.0
+offset_bottom = -240.00006
+alignment = 1
+
+[node name="LabelTiempo" type="Label" parent="CanvasLayer/UI/VBoxContainerTiempo" unique_id=904118895]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_342is")
+vertical_alignment = 1
+
+[node name="LabelMejorTiempo" type="Label" parent="CanvasLayer/UI/VBoxContainerTiempo" unique_id=1521483960]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_342is")
+vertical_alignment = 1
+
+[node name="LabelMaximoTiempo" type="Label" parent="CanvasLayer/UI/VBoxContainerTiempo" unique_id=1929925414]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_342is")
+vertical_alignment = 1
+
+[node name="LabelResultado" type="Label" parent="CanvasLayer/UI" unique_id=1566995023]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 100.0
+offset_top = 108.0
+offset_right = 324.0
+offset_bottom = 153.0
+grow_horizontal = 2
+grow_vertical = 2
 scale = Vector2(4, 4)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_342is")
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
-[node name="LabelMonedas" type="Label" parent="CanvasLayer" unique_id=269859397]
-offset_left = 140.0
-offset_top = 368.0
-offset_right = 380.0
-offset_bottom = 408.00006
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("4_342is")
-horizontal_alignment = 2
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="LabelMejorMonedas" type="Label" parent="CanvasLayer" unique_id=485388207]
-offset_left = 140.0
-offset_top = 416.0
-offset_right = 380.0
-offset_bottom = 456.00006
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("4_342is")
-horizontal_alignment = 2
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="LabelTiempo" type="Label" parent="CanvasLayer" unique_id=904118895]
-offset_left = 720.0
-offset_top = 368.0
-offset_right = 960.0
-offset_bottom = 408.00006
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("4_342is")
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="LabelMejorTiempo" type="Label" parent="CanvasLayer" unique_id=1521483960]
-offset_left = 720.0
-offset_top = 416.0
-offset_right = 960.0
-offset_bottom = 456.00006
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("4_342is")
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="LabelMaximoTiempo" type="Label" parent="CanvasLayer" unique_id=1929925414]
-offset_left = 720.0
-offset_top = 464.0
-offset_right = 960.0
-offset_bottom = 504.00006
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("4_342is")
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="Play" type="Button" parent="CanvasLayer" unique_id=950581170]
+[node name="Play" type="Button" parent="CanvasLayer/UI" unique_id=950581170]
 custom_minimum_size = Vector2(0, 9.079)
 custom_maximum_size = Vector2(160, 48)
-offset_left = 496.0
-offset_top = 368.0
-offset_right = 628.0
-offset_bottom = 416.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 484.0
+offset_top = 356.0
+offset_right = 616.0
+offset_bottom = 404.0
+grow_horizontal = 2
+grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset = Vector2(80, 16)
 theme_override_fonts/font = ExtResource("4_342is")
@@ -441,13 +475,14 @@ theme_override_font_sizes/font_size = 24
 text = "Replay"
 script = ExtResource("6_xm7dd")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Play" unique_id=1291827586]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/UI/Play" unique_id=1291827586]
 libraries/ = SubResource("AnimationLibrary_vu7yk")
 
-[node name="Exit" type="Button" parent="CanvasLayer" unique_id=849752041]
+[node name="Exit" type="Button" parent="CanvasLayer/UI" unique_id=849752041]
 modulate = Color(0, 0, 0, 1)
 self_modulate = Color(0, 0, 0, 1)
 custom_maximum_size = Vector2(40, 40)
+layout_mode = 0
 offset_left = 1040.0
 offset_top = 32.0
 offset_right = 1080.0
@@ -457,11 +492,11 @@ theme_override_fonts/font = ExtResource("4_342is")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxEmpty_mkvo7")
 text = "X"
-metadata/_edit_use_anchors_ = true
 
-[node name="HSlider" type="HSlider" parent="CanvasLayer" unique_id=883298000]
+[node name="HSlider" type="HSlider" parent="CanvasLayer/UI" unique_id=883298000]
 modulate = Color(0.14509805, 0.5411765, 0.9843137, 1)
 self_modulate = Color(0.10980392, 0.49019608, 0.9843137, 1)
+layout_mode = 0
 offset_left = 136.0
 offset_top = 64.0
 offset_right = 328.0
@@ -474,5 +509,5 @@ position = Vector2(104, 72)
 scale = Vector2(0.034, 0.034)
 texture = ExtResource("6_3lovm")
 
-[connection signal="mouse_entered" from="CanvasLayer/Play" to="CanvasLayer/Play" method="_on_button_mouse_entered"]
-[connection signal="mouse_exited" from="CanvasLayer/Play" to="CanvasLayer/Play" method="_on_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/UI/Play" to="CanvasLayer/UI/Play" method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/UI/Play" to="CanvasLayer/UI/Play" method="_on_button_mouse_exited"]

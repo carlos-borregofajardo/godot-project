@@ -308,10 +308,10 @@ autoplay = &"Movimiento"
 position = Vector2(40, 40)
 
 [node name="coin2" parent="Escenario/Elementos/Coins" unique_id=970706125 instance=ExtResource("4_lbhrr")]
-position = Vector2(136, 24)
+position = Vector2(168, 24)
 
 [node name="coin3" parent="Escenario/Elementos/Coins" unique_id=1401614428 instance=ExtResource("4_lbhrr")]
-position = Vector2(120, 24)
+position = Vector2(152, 24)
 
 [node name="coin4" parent="Escenario/Elementos/Coins" unique_id=1245297817 instance=ExtResource("4_lbhrr")]
 position = Vector2(472, 8)
@@ -365,19 +365,46 @@ shape = SubResource("WorldBoundaryShape2D_mjkrw")
 rotation = 3.1415927
 shape = SubResource("WorldBoundaryShape2D_jyaov")
 
-[node name="UI" type="Node" parent="." unique_id=105222428]
+[node name="LabelControles" type="Label" parent="Escenario" unique_id=281138052]
+modulate = Color(7.81711, 16.722933, 7.18098, 1)
+self_modulate = Color(0.9622939, 0.5392371, 0, 1)
+custom_minimum_size = Vector2(10, 133.37)
+custom_maximum_size = Vector2(469.88, 52.425)
+offset_left = 24.0
+offset_top = 8.0
+offset_right = 254.0
+offset_bottom = 60.425
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_0tnpc")
+theme_override_font_sizes/font_size = 8
+text = "Move           A / D / 🡸 /🡺 
+Jump           W / 🡹 / XBOX A /SONY X 
+Explosion  SHIFT / XBOX B / SONY O"
+vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=53259800]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=53259800]
 
-[node name="LabelContador" type="Label" parent="UI/CanvasLayer" unique_id=1653094407]
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=1594024675]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ContainerDatos" type="VBoxContainer" parent="CanvasLayer/UI" unique_id=1339118607]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 320.0
+offset_bottom = 128.0
+scale = Vector2(1.5, 1.5)
+
+[node name="LabelContador" type="Label" parent="CanvasLayer/UI/ContainerDatos" unique_id=1653094407]
 modulate = Color(1, 1, 0, 1)
 custom_minimum_size = Vector2(10, 10)
 custom_maximum_size = Vector2(200, 20)
-offset_left = 96.0
-offset_top = 64.0
-offset_right = 252.0
-offset_bottom = 80.0
-scale = Vector2(1.6, 1.6)
+layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_fonts/font = ExtResource("2_0tnpc")
 theme_override_font_sizes/font_size = 8
@@ -385,16 +412,12 @@ text = "0/40 coins."
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="LabelVelJugador" type="Label" parent="UI/CanvasLayer" unique_id=323392642]
+[node name="LabelVelJugador" type="Label" parent="CanvasLayer/UI/ContainerDatos" unique_id=323392642]
 modulate = Color(16.722933, 16.722933, 0, 1)
 self_modulate = Color(0.9607843, 1, 0, 1)
 custom_minimum_size = Vector2(10, 10)
 custom_maximum_size = Vector2(200, 20)
-offset_left = 96.0
-offset_top = 104.00001
-offset_right = 296.0
-offset_bottom = 124.00001
-scale = Vector2(1.6, 1.6)
+layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_fonts/font = ExtResource("2_0tnpc")
 theme_override_font_sizes/font_size = 8
@@ -402,7 +425,7 @@ text = "130.0 Max Player Speed."
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="LabelVel_Camara" type="Label" parent="UI/CanvasLayer" unique_id=1045101135]
+[node name="LabelVel_Camara" type="Label" parent="CanvasLayer/UI/ContainerDatos" unique_id=1045101135]
 modulate = Color(7.81711, 16.722933, 7.18098, 1)
 self_modulate = Color(0.9622939, 0.5392371, 0, 1)
 custom_minimum_size = Vector2(10, 10)
@@ -436,12 +459,12 @@ text = "A / D / <- /-> Move
 SHIFT / XBOX A / SONY O  Explosion"
 vertical_alignment = 1
 autowrap_mode = 2
-
-[node name="LabelTiempo" type="Label" parent="UI/CanvasLayer" unique_id=1000243910]
+[node name="LabelTiempo" type="Label" parent="CanvasLayer/UI" unique_id=1000243910]
 modulate = Color(7.81711, 16.722933, 7.18098, 1)
 self_modulate = Color(0.9622939, 0.5392371, 0, 1)
 custom_minimum_size = Vector2(10, 10)
 custom_maximum_size = Vector2(216, 40)
+layout_mode = 0
 offset_left = 368.0
 offset_top = 56.0
 offset_right = 572.0
@@ -455,21 +478,21 @@ vertical_alignment = 1
 autowrap_mode = 2
 script = ExtResource("13_trtic")
 
-[node name="Sprite2D" type="Sprite2D" parent="UI/CanvasLayer" unique_id=1728257658]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/UI" unique_id=1728257658]
 position = Vector2(1056, 96)
 scale = Vector2(4, 4)
 texture = ExtResource("2_yqjtg")
 region_enabled = true
 region_rect = Rect2(112, 48, 16, 16)
 
-[node name="Sprite2D2" type="Sprite2D" parent="UI/CanvasLayer" unique_id=1967498996]
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/UI" unique_id=1967498996]
 position = Vector2(960, 96)
 scale = Vector2(4, 4)
 texture = ExtResource("2_yqjtg")
 region_enabled = true
 region_rect = Rect2(112, 48, 16, 16)
 
-[node name="Sprite2D3" type="Sprite2D" parent="UI/CanvasLayer" unique_id=955016756]
+[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer/UI" unique_id=955016756]
 position = Vector2(864, 96)
 scale = Vector2(4, 4)
 texture = ExtResource("2_yqjtg")

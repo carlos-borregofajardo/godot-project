@@ -3,6 +3,15 @@
 [ext_resource type="Script" uid="uid://0k25jjpsoipc" path="res://scripts/slime.gd" id="1_n6pvg"]
 [ext_resource type="Texture2D" uid="uid://cliopbcgorq1h" path="res://assets/sprites/slime_green.png" id="1_p2gj0"]
 [ext_resource type="PackedScene" uid="uid://btvetxn3a0nfn" path="res://scenes/killzone.tscn" id="2_n6pvg"]
+[ext_resource type="Texture2D" uid="uid://c5n1pk0m6e12y" path="res://assets/sprites/slime_purple.png" id="2_v5wyi"]
+[ext_resource type="Script" uid="uid://t5rx1a0nbw8s" path="res://scripts/state_machine.gd" id="4_pjw23"]
+[ext_resource type="Script" uid="uid://b7wcxgqmnheou" path="res://scripts/walk.gd" id="5_2npkn"]
+[ext_resource type="Script" uid="uid://c76fmgh2ctqai" path="res://scripts/jump.gd" id="6_fd6lc"]
+[ext_resource type="Script" uid="uid://cvlc4ccumjp5a" path="res://scripts/fall.gd" id="7_gstla"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0l8pv"]
+atlas = ExtResource("2_v5wyi")
+region = Rect2(24, 54, 24, 18)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pjw23"]
 atlas = ExtResource("1_p2gj0")
@@ -20,8 +29,20 @@ region = Rect2(48, 24, 24, 24)
 atlas = ExtResource("1_p2gj0")
 region = Rect2(72, 24, 24, 24)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5wyi"]
+atlas = ExtResource("1_p2gj0")
+region = Rect2(48, 54, 24, 18)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_mjkrw"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0l8pv")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_pjw23")
@@ -38,31 +59,57 @@ animations = [{
 "loop": 1,
 "name": &"idle",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v5wyi")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mjkrw"]
 size = Vector2(10, 12)
 
-[node name="slime" type="Node2D" unique_id=2132902950]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=959391652]
 script = ExtResource("1_n6pvg")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=964520531]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1022549377]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_mjkrw")
-animation = &"idle"
+animation = &"jump"
 autoplay = "idle"
 
-[node name="killzone" parent="." unique_id=1646663583 instance=ExtResource("2_n6pvg")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=421211852]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=21271813]
 z_index = 1
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_mjkrw")
 
-[node name="RayCastRight" type="RayCast2D" parent="." unique_id=1165023156]
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=892343163]
 position = Vector2(0, -6)
 target_position = Vector2(7, 0)
 
-[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1168344122]
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=39256262]
 position = Vector2(0, -6)
 target_position = Vector2(-7, 0)
+
+[node name="killzone" parent="." unique_id=1646663583 instance=ExtResource("2_n6pvg")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=1212056940]
+z_index = 1
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_mjkrw")
+
+[node name="StateMachine" type="Node" parent="." unique_id=2103492710 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4_pjw23")
+initial_state = NodePath("Walk")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=136590810]
+script = ExtResource("5_2npkn")
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=1347962378]
+script = ExtResource("6_fd6lc")
+
+[node name="Fall" type="Node" parent="StateMachine" unique_id=682968161]
+script = ExtResource("7_gstla")

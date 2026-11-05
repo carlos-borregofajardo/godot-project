@@ -372,9 +372,16 @@ position = Vector2(728, 480)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1133926010]
 
-[node name="HSlider" type="HSlider" parent="CanvasLayer" unique_id=1172414790]
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=2011165829]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/UI" unique_id=1172414790]
 modulate = Color(0.14509805, 0.5411765, 0.9843137, 1)
 self_modulate = Color(0.10980392, 0.49019608, 0.9843137, 1)
+layout_mode = 0
 offset_left = 136.0
 offset_top = 64.0
 offset_right = 328.0
@@ -382,12 +389,13 @@ offset_bottom = 80.0
 value = 100.0
 script = ExtResource("5_w5ui5")
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=539969030]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/UI" unique_id=539969030]
 position = Vector2(104, 72)
 scale = Vector2(0.034, 0.034)
 texture = ExtResource("6_qcl6i")
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=1321528379]
+[node name="Label" type="Label" parent="CanvasLayer/UI" unique_id=1321528379]
+layout_mode = 0
 offset_left = 408.0
 offset_top = 160.0
 offset_right = 748.0
@@ -398,10 +406,11 @@ text = "Godot"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Exit" type="Button" parent="CanvasLayer" unique_id=398457]
+[node name="Exit" type="Button" parent="CanvasLayer/UI" unique_id=398457]
 modulate = Color(0, 0, 0, 1)
 self_modulate = Color(0, 0, 0, 1)
 custom_maximum_size = Vector2(40, 40)
+layout_mode = 0
 offset_left = 1040.0
 offset_top = 32.0
 offset_right = 1080.0
@@ -412,9 +421,10 @@ theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxEmpty_mk4g1")
 text = "X"
 
-[node name="Play" type="Button" parent="CanvasLayer" unique_id=2034888261]
+[node name="Play" type="Button" parent="CanvasLayer/UI" unique_id=2034888261]
 custom_minimum_size = Vector2(0, 9.079)
 custom_maximum_size = Vector2(160, 48)
+layout_mode = 0
 offset_left = 496.0
 offset_top = 304.0
 offset_right = 656.0
@@ -426,8 +436,8 @@ theme_override_font_sizes/font_size = 0
 text = "Play"
 script = ExtResource("7_nxt0m")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Play" unique_id=917066453]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/UI/Play" unique_id=917066453]
 libraries/ = SubResource("AnimationLibrary_jaljy")
 
-[connection signal="mouse_entered" from="CanvasLayer/Play" to="CanvasLayer/Play" method="_on_button_mouse_entered"]
-[connection signal="mouse_exited" from="CanvasLayer/Play" to="CanvasLayer/Play" method="_on_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/UI/Play" to="CanvasLayer/UI/Play" method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/UI/Play" to="CanvasLayer/UI/Play" method="_on_button_mouse_exited"]

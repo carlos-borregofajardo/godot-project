@@ -7,7 +7,7 @@ const JUMP_VELOCITY = -300.0
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var label_vel_jugador: Label = $"../../UI/CanvasLayer/LabelVelJugador"
+@onready var label_vel_jugador: Label = $"../../CanvasLayer/UI/ContainerDatos/LabelVelJugador"
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.

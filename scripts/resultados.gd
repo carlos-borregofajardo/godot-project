@@ -1,11 +1,11 @@
 extends CanvasLayer
 
-@onready var label_resultado: Label = $LabelResultado
-@onready var label_tiempo: Label = $LabelTiempo
-@onready var label_contador: Label = $LabelMonedas
-@onready var label_mejor_tiempo: Label = $LabelMejorTiempo
-@onready var label_mejor_contador: Label = $LabelMejorMonedas
-@onready var label_maximo_tiempo: Label = $LabelMaximoTiempo
+@onready var label_resultado: Label = $UI/LabelResultado
+@onready var label_tiempo: Label = $UI/VBoxContainerTiempo/LabelTiempo
+@onready var label_contador: Label = $UI/VBoxContainerMonedas/LabelMonedas
+@onready var label_mejor_tiempo: Label = $UI/VBoxContainerTiempo/LabelMejorTiempo
+@onready var label_mejor_contador: Label = $UI/VBoxContainerMonedas/LabelMejorMonedas
+@onready var label_maximo_tiempo: Label = $UI/VBoxContainerTiempo/LabelMaximoTiempo
 
 func _ready() -> void:
 	if Datos.contador >= 30:

@@ -2,8 +2,8 @@
 extends Node2D
 
 func _ready() -> void:
-	var play = get_node_or_null("CanvasLayer/Play")
-	var exit = get_node_or_null("CanvasLayer/Exit")
+	var play = get_node_or_null("CanvasLayer/UI/Play")
+	var exit = get_node_or_null("CanvasLayer/UI/Exit")
 
 	if play:
 		play.pressed.connect(_al_pulsar_jugar)
